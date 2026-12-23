@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import Protocol
 
+import numpy as np
+
 from .embeddings import Embedder
 from .stores import BM25Index, DenseIndex, Hit
 
@@ -86,19 +88,20 @@ class CrossEncoderReranker:
     """
 
     def __init__(self, model_name: str = "BAAI/bge-reranker-v2-m3", device: str = "cpu"):
-        import torch
         from sentence_transformers import CrossEncoder
 
-        self.model = CrossEncoder(
-            model_name, device=device, max_length=512, activation_fn=torch.nn.Sigmoid()
-        )
+        self.model = CrossEncoder(model_name, device=device, max_length=512)
 
     def score(self, question: str, passages: list[str]) -> list[float]:
         if not passages:
             return []
-        return [
-            float(s) for s in self.model.predict([(question, p) for p in passages], batch_size=16)
-        ]
+        raw = np.asarray(
+            self.model.predict([(question, p) for p in passages], batch_size=16), dtype=float
+        )
+        # one-label rerankers usually already return probabilities; make sure we are in 0..1
+        if raw.min() < 0 or raw.max() > 1:
+            raw = 1.0 / (1.0 + np.exp(-raw))
+        return raw.tolist()
 
 
 class RerankRetriever:
