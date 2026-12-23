@@ -1,0 +1,32 @@
+name: Page snapshot
+
+# Development helper: downloads the PDFs and saves the text of every page to the
+# `data-snapshot` branch, so the evaluation questions can be written with exact
+# page numbers. WHO material is CC BY-NC-SA 3.0 IGO (attribution, non-commercial).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python scripts/download_docs.py
+      - run: python scripts/extract_pages.py /tmp/pages.jsonl.gz
+      - name: Push to data-snapshot branch
+        run: |
+          cd /tmp && mkdir snap && cd snap && git init -q -b data-snapshot
+          cp /tmp/pages.jsonl.gz .
+          echo "Page text extracted from the WHO PDFs in configs/documents.yaml (CC BY-NC-SA 3.0 IGO)." > README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "Page snapshot"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-snapshot

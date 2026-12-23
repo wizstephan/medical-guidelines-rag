@@ -1,0 +1,60 @@
+name: Evaluate
+
+# Runs the full pipeline on GitHub's servers: download the WHO PDFs, build the index
+# with bge-m3, measure retrieval for every retriever, and (if the GEMINI_API_KEY
+# secret exists and "answers" is ticked) generate and judge answers with Gemini.
+# The results are committed to eval/results/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      answers:
+        description: "Also evaluate answers with Gemini (needs the GEMINI_API_KEY repository secret)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      HF_HOME: ${{ github.workspace }}/.hf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Cache model weights and PDFs
+        uses: actions/cache@v4
+        with:
+          path: |
+            .hf
+            data/pdfs
+          key: models-pdfs-${{ hashFiles('configs/documents.yaml') }}-v1
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[models]"
+      - name: Download WHO PDFs
+        run: python scripts/download_docs.py
+      - name: Build index (bge-m3 on CPU)
+        run: python scripts/build_index.py
+      - name: Evaluate
+        run: |
+          if [ "${{ inputs.answers }}" = "true" ]; then
+            python scripts/evaluate.py --answers
+          else
+            python scripts/evaluate.py
+          fi
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eval/results/results.json eval/results/results.md
+          git commit -m "Update evaluation results" || echo "nothing to commit"
+          git push

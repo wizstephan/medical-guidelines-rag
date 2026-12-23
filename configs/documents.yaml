@@ -1,0 +1,28 @@
+# Public WHO guideline documents used as the knowledge base.
+# All are published by the World Health Organization under the
+# Creative Commons licence CC BY-NC-SA 3.0 IGO. They are downloaded by
+# scripts/download_docs.py and are NOT stored in this repository.
+documents:
+  - id: who-hypertension-2021
+    title: Guideline for the pharmacological treatment of hypertension in adults (WHO, 2021)
+    language: en
+    isbn: "9789240033986"
+    landing_page: https://www.who.int/publications/i/item/9789240033986
+    url: https://iris.who.int/server/api/core/bitstreams/f062769d-f075-4a00-87af-0a2106e0bd04/content
+    license: CC BY-NC-SA 3.0 IGO
+
+  - id: who-physical-activity-2020
+    title: WHO guidelines on physical activity and sedentary behaviour (WHO, 2020)
+    language: en
+    isbn: "9789240015128"
+    landing_page: https://www.who.int/publications/i/item/9789240015128
+    url: https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content
+    license: CC BY-NC-SA 3.0 IGO
+
+  - id: oms-activite-physique-2020-fr
+    title: "Lignes directrices de l'OMS sur l'activité physique et la sédentarité : en un coup d'œil (OMS, 2020)"
+    language: fr
+    isbn: "9789240014886"
+    landing_page: https://www.who.int/fr/publications-detail/9789240014886
+    url: https://iris.who.int/server/api/core/bitstreams/0d78b118-342e-4a6e-afd0-158229118e4c/content
+    license: CC BY-NC-SA 3.0 IGO
