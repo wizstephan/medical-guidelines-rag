@@ -91,6 +91,8 @@ class Components:
         return cls(settings, embedder, reranker, open_dense_index(settings), BM25Index(chunks))
 
     def retriever(self, name: str) -> Retriever:
+        if name == "hybrid+rerank" and getattr(self, "_rerank", None) is not None:
+            return self._rerank
         s = self.settings
         dense = DenseRetriever(self.embedder, self.dense_index)
         bm25 = BM25Retriever(self.bm25_index)
@@ -104,7 +106,10 @@ class Components:
         if name == "hybrid+rerank":
             if self.reranker is None:
                 raise ValueError("hybrid+rerank needs a reranker")
-            return RerankRetriever(hybrid, self.reranker, candidates=max(s.dense_k, s.bm25_k))
+            self._rerank = RerankRetriever(
+                hybrid, self.reranker, candidates=max(s.dense_k, s.bm25_k)
+            )
+            return self._rerank
         raise ValueError(f"unknown retriever {name!r}; choose from {RETRIEVER_NAMES}")
 
     def pipeline(self, kind: str, generator, callbacks: list | None = None) -> RAGPipeline:

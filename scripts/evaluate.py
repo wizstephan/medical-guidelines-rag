@@ -43,7 +43,7 @@ def run_retrieval(comp: Components, questions, out: dict) -> None:
         print("   ", {k: round(v, 3) if isinstance(v, float) else v for k, v in m.items()})
 
     # How well does the reranker's top score separate "covered" from "not covered" questions?
-    rr = comp.retriever("hybrid+rerank")
+    rr = comp.retriever("hybrid+rerank")  # reuses the cached scores from above where it can
     top = {q.id: (rr.retrieve(q.question, 1) or [None])[0] for q in questions}
     a = [top[q.id].score if top[q.id] else 0.0 for q in questions if q.answerable]
     u = [top[q.id].score if top[q.id] else 0.0 for q in questions if not q.answerable]

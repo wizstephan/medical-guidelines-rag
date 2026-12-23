@@ -1,0 +1,6370 @@
+{
+  "run_at": "2026-12-23 18:47 UTC",
+  "n_questions": 61,
+  "n_answerable": 50,
+  "settings": {
+    "embedding_model": "BAAI/bge-m3",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "chunk_size": 1200,
+    "chunk_overlap": 200,
+    "dense_k": 20,
+    "bm25_k": 20,
+    "rrf_k": 60,
+    "rerank_top_n": 5,
+    "min_rerank_score": 0.05,
+    "gemini_model": "gemini-flash-latest"
+  },
+  "retrieval": {
+    "dense": {
+      "recall@1": 0.76,
+      "recall@3": 0.86,
+      "recall@5": 0.94,
+      "recall@10": 0.98,
+      "mrr@10": 0.8276904761904763,
+      "n": 50,
+      "seconds_per_query": 0.25520340745999875
+    },
+    "bm25": {
+      "recall@1": 0.6,
+      "recall@3": 0.78,
+      "recall@5": 0.88,
+      "recall@10": 0.94,
+      "mrr@10": 0.7106904761904762,
+      "n": 50,
+      "seconds_per_query": 0.0009434039999996458
+    },
+    "hybrid": {
+      "recall@1": 0.8,
+      "recall@3": 0.92,
+      "recall@5": 0.96,
+      "recall@10": 1.0,
+      "mrr@10": 0.8751904761904763,
+      "n": 50,
+      "seconds_per_query": 0.2599089959000003
+    },
+    "hybrid+rerank": {
+      "recall@1": 0.94,
+      "recall@3": 0.98,
+      "recall@5": 0.98,
+      "recall@10": 1.0,
+      "mrr@10": 0.9622222222222223,
+      "n": 50,
+      "seconds_per_query": 25.71902567172
+    }
+  },
+  "retrieval_details": {
+    "dense": [
+      {
+        "id": "h01",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            19,
+            0.7766
+          ],
+          [
+            "who-hypertension-2021",
+            3,
+            0.7583
+          ],
+          [
+            "who-hypertension-2021",
+            1,
+            0.7583
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.7566
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.7411
+          ]
+        ]
+      },
+      {
+        "id": "h02",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            9,
+            0.7569
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.7136
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.6973
+          ],
+          [
+            "who-hypertension-2021",
+            22,
+            0.6844
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.6795
+          ]
+        ]
+      },
+      {
+        "id": "h03",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            19,
+            0.7686
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.7435
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.7086
+          ],
+          [
+            "who-hypertension-2021",
+            39,
+            0.6914
+          ],
+          [
+            "who-hypertension-2021",
+            22,
+            0.6885
+          ]
+        ]
+      },
+      {
+        "id": "h04",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.7747
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.7069
+          ],
+          [
+            "who-hypertension-2021",
+            23,
+            0.7042
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.6909
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.6767
+          ]
+        ]
+      },
+      {
+        "id": "h05",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            23,
+            0.6568
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.6544
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.6231
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.6198
+          ],
+          [
+            "who-hypertension-2021",
+            43,
+            0.6159
+          ]
+        ]
+      },
+      {
+        "id": "h06",
+        "rank": 7,
+        "top": [
+          [
+            "who-hypertension-2021",
+            26,
+            0.6967
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            0.6756
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            0.6753
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            0.6724
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            0.6687
+          ]
+        ]
+      },
+      {
+        "id": "h07",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            28,
+            0.7446
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.7364
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.7038
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.6368
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.6349
+          ]
+        ]
+      },
+      {
+        "id": "h08",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            28,
+            0.7323
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.7146
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.6933
+          ],
+          [
+            "who-hypertension-2021",
+            59,
+            0.68
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.6614
+          ]
+        ]
+      },
+      {
+        "id": "h09",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            29,
+            0.7573
+          ],
+          [
+            "who-hypertension-2021",
+            30,
+            0.7055
+          ],
+          [
+            "who-hypertension-2021",
+            30,
+            0.6836
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.6783
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.6706
+          ]
+        ]
+      },
+      {
+        "id": "h10",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            11,
+            0.6709
+          ],
+          [
+            "who-hypertension-2021",
+            29,
+            0.6556
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.6419
+          ],
+          [
+            "who-hypertension-2021",
+            59,
+            0.6379
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.6289
+          ]
+        ]
+      },
+      {
+        "id": "h11",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            31,
+            0.7464
+          ],
+          [
+            "who-hypertension-2021",
+            1,
+            0.7069
+          ],
+          [
+            "who-hypertension-2021",
+            3,
+            0.7069
+          ],
+          [
+            "who-hypertension-2021",
+            60,
+            0.7054
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.6841
+          ]
+        ]
+      },
+      {
+        "id": "h12",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.7453
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.6982
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.6789
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.6783
+          ],
+          [
+            "who-hypertension-2021",
+            20,
+            0.6778
+          ]
+        ]
+      },
+      {
+        "id": "h13",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            9,
+            0.7236
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.6734
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.6046
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            0.5989
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.5878
+          ]
+        ]
+      },
+      {
+        "id": "h14",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            21,
+            0.6673
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.6169
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.6075
+          ],
+          [
+            "who-hypertension-2021",
+            47,
+            0.6007
+          ],
+          [
+            "who-hypertension-2021",
+            43,
+            0.5932
+          ]
+        ]
+      },
+      {
+        "id": "h15",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            35,
+            0.7175
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            0.6912
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.6829
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.6776
+          ],
+          [
+            "who-hypertension-2021",
+            48,
+            0.6515
+          ]
+        ]
+      },
+      {
+        "id": "h16",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            35,
+            0.7197
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            0.6546
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.6514
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.6479
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.6126
+          ]
+        ]
+      },
+      {
+        "id": "h17",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            34,
+            0.7244
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            0.7106
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            0.6339
+          ],
+          [
+            "who-hypertension-2021",
+            58,
+            0.594
+          ],
+          [
+            "who-hypertension-2021",
+            58,
+            0.5913
+          ]
+        ]
+      },
+      {
+        "id": "h18",
+        "rank": 8,
+        "top": [
+          [
+            "who-hypertension-2021",
+            26,
+            0.6259
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.6186
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            0.6092
+          ],
+          [
+            "who-hypertension-2021",
+            41,
+            0.6083
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            0.6036
+          ]
+        ]
+      },
+      {
+        "id": "h19",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            13,
+            0.6914
+          ],
+          [
+            "who-hypertension-2021",
+            1,
+            0.6491
+          ],
+          [
+            "who-hypertension-2021",
+            3,
+            0.6491
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.6395
+          ],
+          [
+            "who-hypertension-2021",
+            46,
+            0.637
+          ]
+        ]
+      },
+      {
+        "id": "h20",
+        "rank": 2,
+        "top": [
+          [
+            "who-hypertension-2021",
+            34,
+            0.7134
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.712
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.6986
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.681
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.6802
+          ]
+        ]
+      },
+      {
+        "id": "p01",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.6908
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            0.6881
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.6825
+          ],
+          [
+            "who-physical-activity-2020",
+            63,
+            0.6686
+          ],
+          [
+            "who-physical-activity-2020",
+            18,
+            0.665
+          ]
+        ]
+      },
+      {
+        "id": "p02",
+        "rank": 4,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            14,
+            0.7874
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            0.771
+          ],
+          [
+            "who-physical-activity-2020",
+            63,
+            0.7693
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            0.769
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            0.7482
+          ]
+        ]
+      },
+      {
+        "id": "p03",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            11,
+            0.7729
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            0.7642
+          ],
+          [
+            "who-physical-activity-2020",
+            35,
+            0.7232
+          ],
+          [
+            "who-physical-activity-2020",
+            38,
+            0.7144
+          ],
+          [
+            "who-physical-activity-2020",
+            37,
+            0.7043
+          ]
+        ]
+      },
+      {
+        "id": "p04",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            11,
+            0.7238
+          ],
+          [
+            "who-physical-activity-2020",
+            11,
+            0.7229
+          ],
+          [
+            "who-physical-activity-2020",
+            35,
+            0.7199
+          ],
+          [
+            "who-physical-activity-2020",
+            38,
+            0.7157
+          ],
+          [
+            "who-physical-activity-2020",
+            38,
+            0.7148
+          ]
+        ]
+      },
+      {
+        "id": "p05",
+        "rank": 3,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            55,
+            0.7229
+          ],
+          [
+            "who-physical-activity-2020",
+            55,
+            0.7138
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            0.7129
+          ],
+          [
+            "who-physical-activity-2020",
+            18,
+            0.7016
+          ],
+          [
+            "who-physical-activity-2020",
+            14,
+            0.6937
+          ]
+        ]
+      },
+      {
+        "id": "p06",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            16,
+            0.7717
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.7712
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.7708
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            0.7539
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            0.7491
+          ]
+        ]
+      },
+      {
+        "id": "p07",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.6624
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            0.6383
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            0.6252
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.6243
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            0.6211
+          ]
+        ]
+      },
+      {
+        "id": "p08",
+        "rank": 2,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            68,
+            0.7303
+          ],
+          [
+            "who-physical-activity-2020",
+            9,
+            0.6851
+          ],
+          [
+            "who-physical-activity-2020",
+            39,
+            0.6678
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            0.6651
+          ],
+          [
+            "who-physical-activity-2020",
+            48,
+            0.6651
+          ]
+        ]
+      },
+      {
+        "id": "p09",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            9,
+            0.7139
+          ],
+          [
+            "who-physical-activity-2020",
+            37,
+            0.6745
+          ],
+          [
+            "who-physical-activity-2020",
+            77,
+            0.6726
+          ],
+          [
+            "who-physical-activity-2020",
+            13,
+            0.6615
+          ],
+          [
+            "who-physical-activity-2020",
+            9,
+            0.656
+          ]
+        ]
+      },
+      {
+        "id": "p10",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            9,
+            0.7201
+          ],
+          [
+            "who-physical-activity-2020",
+            46,
+            0.5716
+          ],
+          [
+            "who-physical-activity-2020",
+            9,
+            0.5644
+          ],
+          [
+            "who-physical-activity-2020",
+            15,
+            0.5428
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            0.5305
+          ]
+        ]
+      },
+      {
+        "id": "p11",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.7309
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.681
+          ],
+          [
+            "who-physical-activity-2020",
+            85,
+            0.6446
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.6253
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.6103
+          ]
+        ]
+      },
+      {
+        "id": "p12",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            25,
+            0.6912
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.6888
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.6731
+          ],
+          [
+            "who-physical-activity-2020",
+            83,
+            0.6507
+          ],
+          [
+            "who-physical-activity-2020",
+            83,
+            0.6451
+          ]
+        ]
+      },
+      {
+        "id": "p13",
+        "rank": 5,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            10,
+            0.7304
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.7289
+          ],
+          [
+            "who-physical-activity-2020",
+            24,
+            0.7167
+          ],
+          [
+            "who-physical-activity-2020",
+            84,
+            0.7167
+          ],
+          [
+            "who-physical-activity-2020",
+            39,
+            0.7146
+          ]
+        ]
+      },
+      {
+        "id": "p14",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            42,
+            0.6871
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.6645
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            0.6641
+          ],
+          [
+            "who-physical-activity-2020",
+            65,
+            0.6635
+          ],
+          [
+            "who-physical-activity-2020",
+            69,
+            0.6579
+          ]
+        ]
+      },
+      {
+        "id": "p15",
+        "rank": 4,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            64,
+            0.6693
+          ],
+          [
+            "who-physical-activity-2020",
+            64,
+            0.6488
+          ],
+          [
+            "who-physical-activity-2020",
+            44,
+            0.6351
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            0.6294
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.6124
+          ]
+        ]
+      },
+      {
+        "id": "p16",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            22,
+            0.8192
+          ],
+          [
+            "who-physical-activity-2020",
+            71,
+            0.8087
+          ],
+          [
+            "who-physical-activity-2020",
+            23,
+            0.805
+          ],
+          [
+            "who-physical-activity-2020",
+            71,
+            0.788
+          ],
+          [
+            "who-physical-activity-2020",
+            23,
+            0.7815
+          ]
+        ]
+      },
+      {
+        "id": "p17",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            16,
+            0.7611
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            0.7495
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            0.7461
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.7432
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.7162
+          ]
+        ]
+      },
+      {
+        "id": "p18",
+        "rank": null,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            84,
+            0.7083
+          ],
+          [
+            "who-physical-activity-2020",
+            24,
+            0.7048
+          ],
+          [
+            "who-physical-activity-2020",
+            94,
+            0.7036
+          ],
+          [
+            "who-physical-activity-2020",
+            10,
+            0.6985
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.6977
+          ]
+        ]
+      },
+      {
+        "id": "f01",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            11,
+            0.7896
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            0.7875
+          ],
+          [
+            "who-physical-activity-2020",
+            35,
+            0.7686
+          ],
+          [
+            "who-physical-activity-2020",
+            37,
+            0.7558
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            0.733
+          ]
+        ]
+      },
+      {
+        "id": "f02",
+        "rank": 4,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            0.7226
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            0.7218
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            18,
+            0.7176
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.7059
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.6889
+          ]
+        ]
+      },
+      {
+        "id": "f03",
+        "rank": 3,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            14,
+            0.7535
+          ],
+          [
+            "who-physical-activity-2020",
+            63,
+            0.7437
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.7417
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            0.7411
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            0.7377
+          ]
+        ]
+      },
+      {
+        "id": "f04",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            57,
+            0.7496
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            0.7419
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.7267
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.7222
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.7197
+          ]
+        ]
+      },
+      {
+        "id": "f05",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            14,
+            0.752
+          ],
+          [
+            "who-physical-activity-2020",
+            63,
+            0.7338
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            0.7175
+          ],
+          [
+            "who-physical-activity-2020",
+            18,
+            0.7163
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            12,
+            0.7137
+          ]
+        ]
+      },
+      {
+        "id": "f06",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.7204
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.6643
+          ],
+          [
+            "who-physical-activity-2020",
+            85,
+            0.6325
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.6229
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.5991
+          ]
+        ]
+      },
+      {
+        "id": "f07",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            25,
+            0.6257
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.6051
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.5945
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            0.5904
+          ],
+          [
+            "who-physical-activity-2020",
+            56,
+            0.59
+          ]
+        ]
+      },
+      {
+        "id": "f08",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            18,
+            0.7782
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            0.7577
+          ],
+          [
+            "who-physical-activity-2020",
+            20,
+            0.7322
+          ],
+          [
+            "who-physical-activity-2020",
+            70,
+            0.725
+          ],
+          [
+            "who-physical-activity-2020",
+            70,
+            0.7238
+          ]
+        ]
+      },
+      {
+        "id": "f09",
+        "rank": 2,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.7441
+          ],
+          [
+            "who-physical-activity-2020",
+            48,
+            0.7314
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.719
+          ],
+          [
+            "who-physical-activity-2020",
+            84,
+            0.7089
+          ],
+          [
+            "who-physical-activity-2020",
+            94,
+            0.7083
+          ]
+        ]
+      },
+      {
+        "id": "f10",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            28,
+            0.7065
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.6991
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.6778
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.629
+          ],
+          [
+            "who-hypertension-2021",
+            14,
+            0.6202
+          ]
+        ]
+      },
+      {
+        "id": "f11",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.7013
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.663
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.6498
+          ],
+          [
+            "who-hypertension-2021",
+            23,
+            0.645
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.6318
+          ]
+        ]
+      },
+      {
+        "id": "f12",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            29,
+            0.6799
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.6729
+          ],
+          [
+            "who-hypertension-2021",
+            59,
+            0.6603
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.6416
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.6266
+          ]
+        ]
+      }
+    ],
+    "bm25": [
+      {
+        "id": "h01",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            19,
+            22.038
+          ],
+          [
+            "who-hypertension-2021",
+            14,
+            21.5451
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            19.0456
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            16.2729
+          ],
+          [
+            "who-hypertension-2021",
+            56,
+            13.1819
+          ]
+        ]
+      },
+      {
+        "id": "h02",
+        "rank": 2,
+        "top": [
+          [
+            "who-hypertension-2021",
+            59,
+            27.2588
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            25.6143
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            24.0057
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            23.7345
+          ],
+          [
+            "who-hypertension-2021",
+            59,
+            20.0134
+          ]
+        ]
+      },
+      {
+        "id": "h03",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            38,
+            14.3893
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            10.5912
+          ],
+          [
+            "who-hypertension-2021",
+            14,
+            10.038
+          ],
+          [
+            "who-hypertension-2021",
+            39,
+            9.7748
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            9.1281
+          ]
+        ]
+      },
+      {
+        "id": "h04",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            23,
+            21.1305
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            19.882
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            18.0866
+          ],
+          [
+            "who-hypertension-2021",
+            5,
+            16.3685
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            13.4928
+          ]
+        ]
+      },
+      {
+        "id": "h05",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            26.0188
+          ],
+          [
+            "who-hypertension-2021",
+            23,
+            24.2109
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            21.0167
+          ],
+          [
+            "who-hypertension-2021",
+            5,
+            16.3246
+          ],
+          [
+            "who-hypertension-2021",
+            25,
+            13.4926
+          ]
+        ]
+      },
+      {
+        "id": "h06",
+        "rank": 8,
+        "top": [
+          [
+            "who-hypertension-2021",
+            6,
+            27.7822
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            24.6797
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            22.011
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            21.711
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            20.4168
+          ]
+        ]
+      },
+      {
+        "id": "h07",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            23.9148
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            23.253
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            14.1251
+          ],
+          [
+            "who-hypertension-2021",
+            56,
+            14.0682
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            12.864
+          ]
+        ]
+      },
+      {
+        "id": "h08",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            28,
+            21.1607
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            20.7421
+          ],
+          [
+            "who-hypertension-2021",
+            46,
+            13.6574
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            11.9864
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            11.3683
+          ]
+        ]
+      },
+      {
+        "id": "h09",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            38,
+            14.5063
+          ],
+          [
+            "who-hypertension-2021",
+            29,
+            14.2847
+          ],
+          [
+            "who-hypertension-2021",
+            29,
+            13.6311
+          ],
+          [
+            "who-hypertension-2021",
+            41,
+            13.2844
+          ],
+          [
+            "who-hypertension-2021",
+            39,
+            12.9659
+          ]
+        ]
+      },
+      {
+        "id": "h10",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            29,
+            16.0898
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            14.8172
+          ],
+          [
+            "who-hypertension-2021",
+            29,
+            11.5642
+          ],
+          [
+            "who-hypertension-2021",
+            44,
+            10.454
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            10.2623
+          ]
+        ]
+      },
+      {
+        "id": "h11",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            11,
+            17.1452
+          ],
+          [
+            "who-hypertension-2021",
+            31,
+            14.4113
+          ],
+          [
+            "who-hypertension-2021",
+            32,
+            13.0624
+          ],
+          [
+            "who-hypertension-2021",
+            15,
+            12.0531
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            10.6492
+          ]
+        ]
+      },
+      {
+        "id": "h12",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            20,
+            20.4433
+          ],
+          [
+            "who-hypertension-2021",
+            22,
+            16.9451
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            15.4877
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            11.9109
+          ],
+          [
+            "who-hypertension-2021",
+            21,
+            11.7306
+          ]
+        ]
+      },
+      {
+        "id": "h13",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            9,
+            13.3392
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            12.4381
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            8.9202
+          ],
+          [
+            "who-physical-activity-2020",
+            85,
+            7.7092
+          ],
+          [
+            "who-hypertension-2021",
+            45,
+            7.54
+          ]
+        ]
+      },
+      {
+        "id": "h14",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            21,
+            16.7288
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            13.7826
+          ],
+          [
+            "who-hypertension-2021",
+            14,
+            12.0762
+          ],
+          [
+            "who-hypertension-2021",
+            43,
+            11.3154
+          ],
+          [
+            "who-physical-activity-2020",
+            66,
+            10.0566
+          ]
+        ]
+      },
+      {
+        "id": "h15",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            35,
+            17.9767
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            14.9514
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            11.7107
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            10.8479
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            10.2454
+          ]
+        ]
+      },
+      {
+        "id": "h16",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            35,
+            14.3107
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            12.7076
+          ],
+          [
+            "who-hypertension-2021",
+            40,
+            12.5395
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            11.5437
+          ],
+          [
+            "who-hypertension-2021",
+            41,
+            8.6474
+          ]
+        ]
+      },
+      {
+        "id": "h17",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            34,
+            24.702
+          ],
+          [
+            "who-hypertension-2021",
+            48,
+            21.8973
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            21.5763
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            18.7749
+          ],
+          [
+            "who-hypertension-2021",
+            48,
+            13.8136
+          ]
+        ]
+      },
+      {
+        "id": "h18",
+        "rank": 3,
+        "top": [
+          [
+            "who-hypertension-2021",
+            6,
+            29.2204
+          ],
+          [
+            "who-hypertension-2021",
+            41,
+            16.8198
+          ],
+          [
+            "who-hypertension-2021",
+            40,
+            16.517
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            15.9035
+          ],
+          [
+            "who-hypertension-2021",
+            40,
+            14.6064
+          ]
+        ]
+      },
+      {
+        "id": "h19",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            13,
+            17.0579
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            16.7538
+          ],
+          [
+            "who-hypertension-2021",
+            54,
+            9.939
+          ],
+          [
+            "who-hypertension-2021",
+            14,
+            9.0259
+          ],
+          [
+            "who-hypertension-2021",
+            14,
+            8.9336
+          ]
+        ]
+      },
+      {
+        "id": "h20",
+        "rank": null,
+        "top": [
+          [
+            "who-hypertension-2021",
+            5,
+            14.8293
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            13.0004
+          ],
+          [
+            "who-hypertension-2021",
+            56,
+            12.4947
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            12.1095
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            12.0279
+          ]
+        ]
+      },
+      {
+        "id": "p01",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            42,
+            18.5684
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            17.9829
+          ],
+          [
+            "who-physical-activity-2020",
+            5,
+            17.2794
+          ],
+          [
+            "who-physical-activity-2020",
+            63,
+            16.523
+          ],
+          [
+            "who-physical-activity-2020",
+            66,
+            16.3601
+          ]
+        ]
+      },
+      {
+        "id": "p02",
+        "rank": 3,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            9,
+            12.3563
+          ],
+          [
+            "who-physical-activity-2020",
+            22,
+            11.6436
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            10.6191
+          ],
+          [
+            "who-physical-activity-2020",
+            38,
+            10.5414
+          ],
+          [
+            "who-physical-activity-2020",
+            9,
+            10.5179
+          ]
+        ]
+      },
+      {
+        "id": "p03",
+        "rank": 2,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            70,
+            19.4082
+          ],
+          [
+            "who-physical-activity-2020",
+            11,
+            19.1507
+          ],
+          [
+            "who-physical-activity-2020",
+            20,
+            18.5822
+          ],
+          [
+            "who-physical-activity-2020",
+            36,
+            18.3812
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            17.3805
+          ]
+        ]
+      },
+      {
+        "id": "p04",
+        "rank": 4,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            20,
+            30.728
+          ],
+          [
+            "who-physical-activity-2020",
+            70,
+            30.4073
+          ],
+          [
+            "who-physical-activity-2020",
+            20,
+            29.0364
+          ],
+          [
+            "who-physical-activity-2020",
+            11,
+            27.5518
+          ],
+          [
+            "who-physical-activity-2020",
+            35,
+            25.6774
+          ]
+        ]
+      },
+      {
+        "id": "p05",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            53,
+            18.2024
+          ],
+          [
+            "who-physical-activity-2020",
+            14,
+            18.1043
+          ],
+          [
+            "who-physical-activity-2020",
+            54,
+            17.9184
+          ],
+          [
+            "who-physical-activity-2020",
+            26,
+            15.5536
+          ],
+          [
+            "who-physical-activity-2020",
+            18,
+            15.543
+          ]
+        ]
+      },
+      {
+        "id": "p06",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            57,
+            20.3724
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            19.6455
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            19.4634
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            18.8564
+          ],
+          [
+            "who-physical-activity-2020",
+            61,
+            18.5069
+          ]
+        ]
+      },
+      {
+        "id": "p07",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            17,
+            21.0353
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            20.3719
+          ],
+          [
+            "who-physical-activity-2020",
+            16,
+            11.0899
+          ],
+          [
+            "who-physical-activity-2020",
+            60,
+            10.0962
+          ],
+          [
+            "who-physical-activity-2020",
+            16,
+            10.0262
+          ]
+        ]
+      },
+      {
+        "id": "p08",
+        "rank": 2,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            68,
+            8.936
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            8.7054
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            7.7896
+          ],
+          [
+            "who-physical-activity-2020",
+            39,
+            7.2469
+          ],
+          [
+            "who-physical-activity-2020",
+            61,
+            7.0018
+          ]
+        ]
+      },
+      {
+        "id": "p09",
+        "rank": 4,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            13,
+            12.957
+          ],
+          [
+            "who-physical-activity-2020",
+            15,
+            12.6499
+          ],
+          [
+            "who-physical-activity-2020",
+            14,
+            12.46
+          ],
+          [
+            "who-physical-activity-2020",
+            9,
+            12.2369
+          ],
+          [
+            "who-physical-activity-2020",
+            71,
+            12.1389
+          ]
+        ]
+      },
+      {
+        "id": "p10",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            9,
+            16.6772
+          ],
+          [
+            "who-physical-activity-2020",
+            9,
+            14.8275
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            13.3142
+          ],
+          [
+            "who-physical-activity-2020",
+            15,
+            12.3191
+          ],
+          [
+            "who-physical-activity-2020",
+            13,
+            11.604
+          ]
+        ]
+      },
+      {
+        "id": "p11",
+        "rank": 2,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            85,
+            18.1951
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            16.3303
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            10.8263
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            10.4229
+          ],
+          [
+            "who-physical-activity-2020",
+            92,
+            8.7667
+          ]
+        ]
+      },
+      {
+        "id": "p12",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            25,
+            19.2008
+          ],
+          [
+            "who-physical-activity-2020",
+            70,
+            15.6782
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            15.3166
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            11.6362
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            11.3157
+          ]
+        ]
+      },
+      {
+        "id": "p13",
+        "rank": 5,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            40,
+            12.0648
+          ],
+          [
+            "who-physical-activity-2020",
+            40,
+            11.5541
+          ],
+          [
+            "who-physical-activity-2020",
+            40,
+            10.7505
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            10.6728
+          ],
+          [
+            "who-physical-activity-2020",
+            11,
+            10.5445
+          ]
+        ]
+      },
+      {
+        "id": "p14",
+        "rank": 5,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            45,
+            12.2278
+          ],
+          [
+            "who-physical-activity-2020",
+            22,
+            11.6828
+          ],
+          [
+            "who-physical-activity-2020",
+            15,
+            11.3933
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            11.1792
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            10.8515
+          ]
+        ]
+      },
+      {
+        "id": "p15",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            12,
+            18.055
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            17.5777
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            17.5351
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            17.4759
+          ],
+          [
+            "who-physical-activity-2020",
+            14,
+            17.4246
+          ]
+        ]
+      },
+      {
+        "id": "p16",
+        "rank": 2,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            23,
+            16.4348
+          ],
+          [
+            "who-physical-activity-2020",
+            22,
+            16.4
+          ],
+          [
+            "who-physical-activity-2020",
+            71,
+            16.0255
+          ],
+          [
+            "who-physical-activity-2020",
+            70,
+            15.6994
+          ],
+          [
+            "who-physical-activity-2020",
+            20,
+            14.5486
+          ]
+        ]
+      },
+      {
+        "id": "p17",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            57,
+            17.207
+          ],
+          [
+            "who-physical-activity-2020",
+            16,
+            16.5732
+          ],
+          [
+            "who-physical-activity-2020",
+            26,
+            16.3405
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            15.9467
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            14.6043
+          ]
+        ]
+      },
+      {
+        "id": "p18",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            27,
+            12.322
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            11.1337
+          ],
+          [
+            "who-physical-activity-2020",
+            96,
+            10.0818
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            9.7085
+          ],
+          [
+            "who-physical-activity-2020",
+            44,
+            9.6089
+          ]
+        ]
+      },
+      {
+        "id": "f01",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            26.1535
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            18,
+            24.792
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            21.6911
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            21.2981
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            17.7769
+          ]
+        ]
+      },
+      {
+        "id": "f02",
+        "rank": 6,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            17,
+            24.3514
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            11,
+            22.3927
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            20,
+            22.3877
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            20,
+            22.0959
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            21,
+            21.4028
+          ]
+        ]
+      },
+      {
+        "id": "f03",
+        "rank": 3,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            20,
+            18.5049
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            17.9193
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            17.5357
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            15.7096
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            11,
+            15.6214
+          ]
+        ]
+      },
+      {
+        "id": "f04",
+        "rank": 5,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            25.3563
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            22.228
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            20.6976
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            20.3
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            19.6514
+          ]
+        ]
+      },
+      {
+        "id": "f05",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            12,
+            43.4287
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            40.7262
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            21,
+            34.2337
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            31.2689
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            12,
+            25.2857
+          ]
+        ]
+      },
+      {
+        "id": "f06",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            54.6928
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            23,
+            16.4797
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            4,
+            15.858
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            14.8063
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            23,
+            13.0719
+          ]
+        ]
+      },
+      {
+        "id": "f07",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            17.1582
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            5,
+            11.9592
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            10.0175
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            17,
+            9.4134
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            23,
+            8.2089
+          ]
+        ]
+      },
+      {
+        "id": "f08",
+        "rank": 2,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            31.556
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            18,
+            29.3272
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            22.8832
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            20,
+            21.9112
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            21,
+            21.1388
+          ]
+        ]
+      },
+      {
+        "id": "f09",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            11,
+            19.5879
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            17.7829
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            21,
+            17.7064
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            16.1178
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            14.9221
+          ]
+        ]
+      },
+      {
+        "id": "f10",
+        "rank": null,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            11.671
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            17,
+            5.1181
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            17,
+            5.0282
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            4.9413
+          ],
+          [
+            "who-hypertension-2021",
+            30,
+            3.78
+          ]
+        ]
+      },
+      {
+        "id": "f11",
+        "rank": 7,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            23,
+            11.2374
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            17,
+            10.0774
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            17,
+            9.807
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            9.0319
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            17,
+            7.648
+          ]
+        ]
+      },
+      {
+        "id": "f12",
+        "rank": null,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            9.4278
+          ],
+          [
+            "who-physical-activity-2020",
+            8,
+            5.6144
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            4,
+            4.9413
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            4,
+            4.8781
+          ],
+          [
+            "who-hypertension-2021",
+            20,
+            4.3951
+          ]
+        ]
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "h01",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            19,
+            0.0328
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.0312
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.0303
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.0297
+          ],
+          [
+            "who-hypertension-2021",
+            56,
+            0.0295
+          ]
+        ]
+      },
+      {
+        "id": "h02",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            19,
+            0.0323
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.032
+          ],
+          [
+            "who-hypertension-2021",
+            59,
+            0.0311
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.0306
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.0303
+          ]
+        ]
+      },
+      {
+        "id": "h03",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            38,
+            0.0323
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.0315
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.0313
+          ],
+          [
+            "who-hypertension-2021",
+            39,
+            0.0312
+          ],
+          [
+            "who-hypertension-2021",
+            14,
+            0.0294
+          ]
+        ]
+      },
+      {
+        "id": "h04",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.0325
+          ],
+          [
+            "who-hypertension-2021",
+            23,
+            0.0323
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.032
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.0295
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.0281
+          ]
+        ]
+      },
+      {
+        "id": "h05",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            23,
+            0.0325
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.0325
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.0315
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.0292
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.0292
+          ]
+        ]
+      },
+      {
+        "id": "h06",
+        "rank": 7,
+        "top": [
+          [
+            "who-hypertension-2021",
+            27,
+            0.032
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            0.0318
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            0.0315
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            0.031
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            0.0293
+          ]
+        ]
+      },
+      {
+        "id": "h07",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            28,
+            0.0325
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.0325
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.0317
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.031
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.0299
+          ]
+        ]
+      },
+      {
+        "id": "h08",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            28,
+            0.0328
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.0323
+          ],
+          [
+            "who-hypertension-2021",
+            46,
+            0.031
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.0303
+          ],
+          [
+            "who-hypertension-2021",
+            59,
+            0.0295
+          ]
+        ]
+      },
+      {
+        "id": "h09",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            29,
+            0.0325
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.0311
+          ],
+          [
+            "who-hypertension-2021",
+            30,
+            0.0301
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.0299
+          ],
+          [
+            "who-hypertension-2021",
+            41,
+            0.0293
+          ]
+        ]
+      },
+      {
+        "id": "h10",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            11,
+            0.0325
+          ],
+          [
+            "who-hypertension-2021",
+            29,
+            0.0325
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.0308
+          ],
+          [
+            "who-hypertension-2021",
+            59,
+            0.0306
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.0287
+          ]
+        ]
+      },
+      {
+        "id": "h11",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            31,
+            0.0325
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.0309
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.0292
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.029
+          ],
+          [
+            "who-hypertension-2021",
+            14,
+            0.0284
+          ]
+        ]
+      },
+      {
+        "id": "h12",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.0323
+          ],
+          [
+            "who-hypertension-2021",
+            20,
+            0.0318
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.0312
+          ],
+          [
+            "who-hypertension-2021",
+            22,
+            0.0296
+          ],
+          [
+            "who-hypertension-2021",
+            56,
+            0.029
+          ]
+        ]
+      },
+      {
+        "id": "h13",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            9,
+            0.0328
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.0323
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            0.0308
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.03
+          ],
+          [
+            "who-physical-activity-2020",
+            64,
+            0.027
+          ]
+        ]
+      },
+      {
+        "id": "h14",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            21,
+            0.0328
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.0313
+          ],
+          [
+            "who-hypertension-2021",
+            14,
+            0.031
+          ],
+          [
+            "who-hypertension-2021",
+            43,
+            0.031
+          ],
+          [
+            "who-hypertension-2021",
+            47,
+            0.0306
+          ]
+        ]
+      },
+      {
+        "id": "h15",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            35,
+            0.0323
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.032
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.032
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.0308
+          ],
+          [
+            "who-hypertension-2021",
+            48,
+            0.0297
+          ]
+        ]
+      },
+      {
+        "id": "h16",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            35,
+            0.0328
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.032
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            0.0311
+          ],
+          [
+            "who-hypertension-2021",
+            40,
+            0.031
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.031
+          ]
+        ]
+      },
+      {
+        "id": "h17",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            34,
+            0.0328
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            0.032
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            0.0315
+          ],
+          [
+            "who-hypertension-2021",
+            48,
+            0.0313
+          ],
+          [
+            "who-hypertension-2021",
+            23,
+            0.0289
+          ]
+        ]
+      },
+      {
+        "id": "h18",
+        "rank": 6,
+        "top": [
+          [
+            "who-hypertension-2021",
+            41,
+            0.0318
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.0313
+          ],
+          [
+            "who-hypertension-2021",
+            6,
+            0.0309
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            0.0308
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            0.0308
+          ]
+        ]
+      },
+      {
+        "id": "h19",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            13,
+            0.0325
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.0308
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.0299
+          ],
+          [
+            "who-hypertension-2021",
+            46,
+            0.0293
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.029
+          ]
+        ]
+      },
+      {
+        "id": "h20",
+        "rank": 5,
+        "top": [
+          [
+            "who-hypertension-2021",
+            19,
+            0.0318
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.0315
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.0293
+          ],
+          [
+            "who-hypertension-2021",
+            56,
+            0.0289
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.0286
+          ]
+        ]
+      },
+      {
+        "id": "p01",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            42,
+            0.0323
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            0.0323
+          ],
+          [
+            "who-physical-activity-2020",
+            63,
+            0.0312
+          ],
+          [
+            "who-physical-activity-2020",
+            14,
+            0.0283
+          ],
+          [
+            "who-physical-activity-2020",
+            19,
+            0.0273
+          ]
+        ]
+      },
+      {
+        "id": "p02",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            12,
+            0.0315
+          ],
+          [
+            "who-physical-activity-2020",
+            38,
+            0.0306
+          ],
+          [
+            "who-physical-activity-2020",
+            18,
+            0.0299
+          ],
+          [
+            "who-physical-activity-2020",
+            22,
+            0.0298
+          ],
+          [
+            "who-physical-activity-2020",
+            18,
+            0.0288
+          ]
+        ]
+      },
+      {
+        "id": "p03",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            11,
+            0.0325
+          ],
+          [
+            "who-physical-activity-2020",
+            70,
+            0.0311
+          ],
+          [
+            "who-physical-activity-2020",
+            20,
+            0.031
+          ],
+          [
+            "who-physical-activity-2020",
+            37,
+            0.0305
+          ],
+          [
+            "who-physical-activity-2020",
+            35,
+            0.0302
+          ]
+        ]
+      },
+      {
+        "id": "p04",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            11,
+            0.0318
+          ],
+          [
+            "who-physical-activity-2020",
+            11,
+            0.0313
+          ],
+          [
+            "who-physical-activity-2020",
+            35,
+            0.0313
+          ],
+          [
+            "who-physical-activity-2020",
+            20,
+            0.0305
+          ],
+          [
+            "who-physical-activity-2020",
+            38,
+            0.0303
+          ]
+        ]
+      },
+      {
+        "id": "p05",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            53,
+            0.0323
+          ],
+          [
+            "who-physical-activity-2020",
+            14,
+            0.0315
+          ],
+          [
+            "who-physical-activity-2020",
+            18,
+            0.031
+          ],
+          [
+            "who-physical-activity-2020",
+            55,
+            0.0304
+          ],
+          [
+            "who-physical-activity-2020",
+            55,
+            0.0301
+          ]
+        ]
+      },
+      {
+        "id": "p06",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            57,
+            0.0325
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.032
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            0.0313
+          ],
+          [
+            "who-physical-activity-2020",
+            16,
+            0.0309
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            0.0299
+          ]
+        ]
+      },
+      {
+        "id": "p07",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            17,
+            0.0323
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            0.0315
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            0.0311
+          ],
+          [
+            "who-physical-activity-2020",
+            16,
+            0.03
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            0.0299
+          ]
+        ]
+      },
+      {
+        "id": "p08",
+        "rank": 4,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            68,
+            0.0328
+          ],
+          [
+            "who-physical-activity-2020",
+            39,
+            0.0315
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            0.0315
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.0313
+          ],
+          [
+            "who-physical-activity-2020",
+            48,
+            0.0305
+          ]
+        ]
+      },
+      {
+        "id": "p09",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            9,
+            0.032
+          ],
+          [
+            "who-physical-activity-2020",
+            13,
+            0.032
+          ],
+          [
+            "who-physical-activity-2020",
+            15,
+            0.0308
+          ],
+          [
+            "who-physical-activity-2020",
+            37,
+            0.0289
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.0276
+          ]
+        ]
+      },
+      {
+        "id": "p10",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            9,
+            0.0328
+          ],
+          [
+            "who-physical-activity-2020",
+            9,
+            0.032
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            0.0313
+          ],
+          [
+            "who-physical-activity-2020",
+            15,
+            0.0312
+          ],
+          [
+            "who-physical-activity-2020",
+            13,
+            0.0305
+          ]
+        ]
+      },
+      {
+        "id": "p11",
+        "rank": 2,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            85,
+            0.0323
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.0323
+          ],
+          [
+            "who-physical-activity-2020",
+            92,
+            0.028
+          ],
+          [
+            "who-physical-activity-2020",
+            45,
+            0.027
+          ],
+          [
+            "who-physical-activity-2020",
+            52,
+            0.0262
+          ]
+        ]
+      },
+      {
+        "id": "p12",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            25,
+            0.0328
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.032
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.0315
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            0.0301
+          ],
+          [
+            "who-physical-activity-2020",
+            26,
+            0.029
+          ]
+        ]
+      },
+      {
+        "id": "p13",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            39,
+            0.0305
+          ],
+          [
+            "who-physical-activity-2020",
+            39,
+            0.0299
+          ],
+          [
+            "who-physical-activity-2020",
+            40,
+            0.0294
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            0.0291
+          ],
+          [
+            "who-physical-activity-2020",
+            10,
+            0.0164
+          ]
+        ]
+      },
+      {
+        "id": "p14",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            42,
+            0.0318
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.0313
+          ],
+          [
+            "who-physical-activity-2020",
+            15,
+            0.0306
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            0.0296
+          ],
+          [
+            "who-physical-activity-2020",
+            19,
+            0.0292
+          ]
+        ]
+      },
+      {
+        "id": "p15",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            12,
+            0.032
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.031
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            0.0308
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.029
+          ],
+          [
+            "who-physical-activity-2020",
+            46,
+            0.027
+          ]
+        ]
+      },
+      {
+        "id": "p16",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            22,
+            0.0325
+          ],
+          [
+            "who-physical-activity-2020",
+            71,
+            0.032
+          ],
+          [
+            "who-physical-activity-2020",
+            23,
+            0.0318
+          ],
+          [
+            "who-physical-activity-2020",
+            71,
+            0.0306
+          ],
+          [
+            "who-physical-activity-2020",
+            70,
+            0.0306
+          ]
+        ]
+      },
+      {
+        "id": "p17",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            16,
+            0.0325
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.032
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            0.0315
+          ],
+          [
+            "who-physical-activity-2020",
+            26,
+            0.0308
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.0308
+          ]
+        ]
+      },
+      {
+        "id": "p18",
+        "rank": 2,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            25,
+            0.0315
+          ],
+          [
+            "who-physical-activity-2020",
+            27,
+            0.0305
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.0288
+          ],
+          [
+            "who-physical-activity-2020",
+            26,
+            0.0277
+          ],
+          [
+            "who-physical-activity-2020",
+            26,
+            0.0267
+          ]
+        ]
+      },
+      {
+        "id": "f01",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            0.0325
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            18,
+            0.0308
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            0.0305
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            0.0283
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            0.0282
+          ]
+        ]
+      },
+      {
+        "id": "f02",
+        "rank": 2,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            11,
+            0.0311
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.0303
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.0301
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            0.03
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            20,
+            0.0296
+          ]
+        ]
+      },
+      {
+        "id": "f03",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.0317
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            0.0308
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.0308
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            12,
+            0.0286
+          ],
+          [
+            "who-physical-activity-2020",
+            14,
+            0.0164
+          ]
+        ]
+      },
+      {
+        "id": "f04",
+        "rank": 2,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.032
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            0.0315
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.0315
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.0291
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            0.028
+          ]
+        ]
+      },
+      {
+        "id": "f05",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            12,
+            0.0318
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            0.0304
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            0.0303
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            12,
+            0.0294
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.0272
+          ]
+        ]
+      },
+      {
+        "id": "f06",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.0328
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.0312
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.0291
+          ],
+          [
+            "who-physical-activity-2020",
+            64,
+            0.0258
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            23,
+            0.0161
+          ]
+        ]
+      },
+      {
+        "id": "f07",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.0325
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.0306
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            0.0297
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.0291
+          ],
+          [
+            "who-physical-activity-2020",
+            39,
+            0.028
+          ]
+        ]
+      },
+      {
+        "id": "f08",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            18,
+            0.0325
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            0.0325
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            0.0308
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            20,
+            0.0303
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            21,
+            0.0299
+          ]
+        ]
+      },
+      {
+        "id": "f09",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            11,
+            0.0315
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.0315
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            21,
+            0.0289
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            11,
+            0.028
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.0164
+          ]
+        ]
+      },
+      {
+        "id": "f10",
+        "rank": 2,
+        "top": [
+          [
+            "who-hypertension-2021",
+            11,
+            0.0296
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.0292
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.0284
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.0276
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            0.0164
+          ]
+        ]
+      },
+      {
+        "id": "f11",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.0313
+          ],
+          [
+            "who-hypertension-2021",
+            23,
+            0.0301
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.0296
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.0282
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            23,
+            0.0164
+          ]
+        ]
+      },
+      {
+        "id": "f12",
+        "rank": 2,
+        "top": [
+          [
+            "who-hypertension-2021",
+            32,
+            0.0294
+          ],
+          [
+            "who-hypertension-2021",
+            29,
+            0.0164
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.0164
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.0161
+          ],
+          [
+            "who-physical-activity-2020",
+            8,
+            0.0161
+          ]
+        ]
+      }
+    ],
+    "hybrid+rerank": [
+      {
+        "id": "h01",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            9,
+            0.9871
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.9869
+          ],
+          [
+            "who-hypertension-2021",
+            39,
+            0.9773
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.9747
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.9728
+          ]
+        ]
+      },
+      {
+        "id": "h02",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            9,
+            0.9717
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.9652
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.8838
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.8216
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.799
+          ]
+        ]
+      },
+      {
+        "id": "h03",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            39,
+            0.9833
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.9789
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.9735
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.9641
+          ],
+          [
+            "who-hypertension-2021",
+            40,
+            0.7548
+          ]
+        ]
+      },
+      {
+        "id": "h04",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.9991
+          ],
+          [
+            "who-hypertension-2021",
+            23,
+            0.9973
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.9772
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.9767
+          ],
+          [
+            "who-hypertension-2021",
+            25,
+            0.9221
+          ]
+        ]
+      },
+      {
+        "id": "h05",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.9904
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.9516
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.9502
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.902
+          ],
+          [
+            "who-hypertension-2021",
+            23,
+            0.8526
+          ]
+        ]
+      },
+      {
+        "id": "h06",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.9751
+          ],
+          [
+            "who-hypertension-2021",
+            25,
+            0.9679
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            0.9257
+          ],
+          [
+            "who-hypertension-2021",
+            26,
+            0.8945
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            0.8567
+          ]
+        ]
+      },
+      {
+        "id": "h07",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.9981
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.9972
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.9636
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.9635
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.9052
+          ]
+        ]
+      },
+      {
+        "id": "h08",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            11,
+            0.999
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.9955
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.9734
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.9371
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.9083
+          ]
+        ]
+      },
+      {
+        "id": "h09",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            29,
+            0.9986
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.9936
+          ],
+          [
+            "who-hypertension-2021",
+            39,
+            0.992
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.9862
+          ],
+          [
+            "who-hypertension-2021",
+            30,
+            0.9725
+          ]
+        ]
+      },
+      {
+        "id": "h10",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            29,
+            0.9206
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.7842
+          ],
+          [
+            "who-hypertension-2021",
+            30,
+            0.1728
+          ],
+          [
+            "who-hypertension-2021",
+            29,
+            0.1421
+          ],
+          [
+            "who-hypertension-2021",
+            37,
+            0.084
+          ]
+        ]
+      },
+      {
+        "id": "h11",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            31,
+            0.9976
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.9947
+          ],
+          [
+            "who-hypertension-2021",
+            47,
+            0.8705
+          ],
+          [
+            "who-hypertension-2021",
+            60,
+            0.768
+          ],
+          [
+            "who-hypertension-2021",
+            47,
+            0.7545
+          ]
+        ]
+      },
+      {
+        "id": "h12",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            20,
+            0.992
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.9886
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.9845
+          ],
+          [
+            "who-hypertension-2021",
+            22,
+            0.8019
+          ],
+          [
+            "who-hypertension-2021",
+            22,
+            0.6693
+          ]
+        ]
+      },
+      {
+        "id": "h13",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            9,
+            0.9954
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.9926
+          ],
+          [
+            "who-hypertension-2021",
+            27,
+            0.7924
+          ],
+          [
+            "who-hypertension-2021",
+            45,
+            0.0291
+          ],
+          [
+            "who-hypertension-2021",
+            43,
+            0.0275
+          ]
+        ]
+      },
+      {
+        "id": "h14",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            21,
+            0.9894
+          ],
+          [
+            "who-hypertension-2021",
+            43,
+            0.7067
+          ],
+          [
+            "who-hypertension-2021",
+            20,
+            0.2313
+          ],
+          [
+            "who-physical-activity-2020",
+            66,
+            0.1385
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.1263
+          ]
+        ]
+      },
+      {
+        "id": "h15",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            35,
+            0.9885
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.985
+          ],
+          [
+            "who-hypertension-2021",
+            40,
+            0.8871
+          ],
+          [
+            "who-hypertension-2021",
+            48,
+            0.8661
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.791
+          ]
+        ]
+      },
+      {
+        "id": "h16",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            35,
+            0.9984
+          ],
+          [
+            "who-hypertension-2021",
+            40,
+            0.9637
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.9064
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.8861
+          ],
+          [
+            "who-hypertension-2021",
+            48,
+            0.7343
+          ]
+        ]
+      },
+      {
+        "id": "h17",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            34,
+            0.9948
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            0.9662
+          ],
+          [
+            "who-hypertension-2021",
+            48,
+            0.6522
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            0.4985
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.3477
+          ]
+        ]
+      },
+      {
+        "id": "h18",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            40,
+            0.8496
+          ],
+          [
+            "who-hypertension-2021",
+            38,
+            0.618
+          ],
+          [
+            "who-hypertension-2021",
+            41,
+            0.485
+          ],
+          [
+            "who-hypertension-2021",
+            6,
+            0.4463
+          ],
+          [
+            "who-hypertension-2021",
+            40,
+            0.2995
+          ]
+        ]
+      },
+      {
+        "id": "h19",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            13,
+            0.9969
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.7103
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.2215
+          ],
+          [
+            "who-hypertension-2021",
+            9,
+            0.1736
+          ],
+          [
+            "who-hypertension-2021",
+            46,
+            0.1101
+          ]
+        ]
+      },
+      {
+        "id": "h20",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            35,
+            0.9662
+          ],
+          [
+            "who-hypertension-2021",
+            34,
+            0.9277
+          ],
+          [
+            "who-hypertension-2021",
+            40,
+            0.8545
+          ],
+          [
+            "who-hypertension-2021",
+            35,
+            0.8349
+          ],
+          [
+            "who-hypertension-2021",
+            19,
+            0.695
+          ]
+        ]
+      },
+      {
+        "id": "p01",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            42,
+            0.9944
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.9917
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            0.9879
+          ],
+          [
+            "who-physical-activity-2020",
+            66,
+            0.8858
+          ],
+          [
+            "who-physical-activity-2020",
+            18,
+            0.8639
+          ]
+        ]
+      },
+      {
+        "id": "p02",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            12,
+            0.9937
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.9914
+          ],
+          [
+            "who-physical-activity-2020",
+            63,
+            0.9881
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            0.9843
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.9827
+          ]
+        ]
+      },
+      {
+        "id": "p03",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            0.9995
+          ],
+          [
+            "who-physical-activity-2020",
+            11,
+            0.9993
+          ],
+          [
+            "who-physical-activity-2020",
+            35,
+            0.9975
+          ],
+          [
+            "who-physical-activity-2020",
+            70,
+            0.9933
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            18,
+            0.9927
+          ]
+        ]
+      },
+      {
+        "id": "p04",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            11,
+            0.9955
+          ],
+          [
+            "who-physical-activity-2020",
+            35,
+            0.9947
+          ],
+          [
+            "who-physical-activity-2020",
+            38,
+            0.9928
+          ],
+          [
+            "who-physical-activity-2020",
+            70,
+            0.9927
+          ],
+          [
+            "who-physical-activity-2020",
+            20,
+            0.9897
+          ]
+        ]
+      },
+      {
+        "id": "p05",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            14,
+            0.9691
+          ],
+          [
+            "who-physical-activity-2020",
+            18,
+            0.9684
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            0.9616
+          ],
+          [
+            "who-physical-activity-2020",
+            63,
+            0.9461
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            12,
+            0.9019
+          ]
+        ]
+      },
+      {
+        "id": "p06",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            16,
+            0.9982
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.9976
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.9959
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            0.9953
+          ],
+          [
+            "who-physical-activity-2020",
+            58,
+            0.9923
+          ]
+        ]
+      },
+      {
+        "id": "p07",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            58,
+            0.9727
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            0.9726
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.9457
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.9223
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.8291
+          ]
+        ]
+      },
+      {
+        "id": "p08",
+        "rank": 9,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            68,
+            0.9986
+          ],
+          [
+            "who-physical-activity-2020",
+            39,
+            0.9904
+          ],
+          [
+            "who-physical-activity-2020",
+            48,
+            0.9893
+          ],
+          [
+            "who-physical-activity-2020",
+            74,
+            0.987
+          ],
+          [
+            "who-physical-activity-2020",
+            56,
+            0.9866
+          ]
+        ]
+      },
+      {
+        "id": "p09",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            9,
+            0.987
+          ],
+          [
+            "who-physical-activity-2020",
+            37,
+            0.8494
+          ],
+          [
+            "who-physical-activity-2020",
+            37,
+            0.8378
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.8111
+          ],
+          [
+            "who-physical-activity-2020",
+            15,
+            0.8075
+          ]
+        ]
+      },
+      {
+        "id": "p10",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            9,
+            0.9892
+          ],
+          [
+            "who-physical-activity-2020",
+            9,
+            0.297
+          ],
+          [
+            "who-physical-activity-2020",
+            9,
+            0.2629
+          ],
+          [
+            "who-physical-activity-2020",
+            15,
+            0.2364
+          ],
+          [
+            "who-physical-activity-2020",
+            17,
+            0.2283
+          ]
+        ]
+      },
+      {
+        "id": "p11",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.9993
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.9946
+          ],
+          [
+            "who-physical-activity-2020",
+            85,
+            0.3139
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.0836
+          ],
+          [
+            "who-physical-activity-2020",
+            45,
+            0.0634
+          ]
+        ]
+      },
+      {
+        "id": "p12",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            25,
+            0.9979
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.9861
+          ],
+          [
+            "who-physical-activity-2020",
+            83,
+            0.7024
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            23,
+            0.5734
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.3941
+          ]
+        ]
+      },
+      {
+        "id": "p13",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            39,
+            0.996
+          ],
+          [
+            "who-physical-activity-2020",
+            10,
+            0.9388
+          ],
+          [
+            "who-physical-activity-2020",
+            39,
+            0.9309
+          ],
+          [
+            "who-physical-activity-2020",
+            48,
+            0.9114
+          ],
+          [
+            "who-physical-activity-2020",
+            11,
+            0.9011
+          ]
+        ]
+      },
+      {
+        "id": "p14",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            42,
+            0.8869
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            0.8473
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.792
+          ],
+          [
+            "who-physical-activity-2020",
+            63,
+            0.7335
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            0.7299
+          ]
+        ]
+      },
+      {
+        "id": "p15",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            12,
+            0.9842
+          ],
+          [
+            "who-physical-activity-2020",
+            42,
+            0.9727
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            0.966
+          ],
+          [
+            "who-physical-activity-2020",
+            53,
+            0.9272
+          ],
+          [
+            "who-physical-activity-2020",
+            64,
+            0.922
+          ]
+        ]
+      },
+      {
+        "id": "p16",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            22,
+            0.9983
+          ],
+          [
+            "who-physical-activity-2020",
+            71,
+            0.9965
+          ],
+          [
+            "who-physical-activity-2020",
+            71,
+            0.9931
+          ],
+          [
+            "who-physical-activity-2020",
+            23,
+            0.9912
+          ],
+          [
+            "who-physical-activity-2020",
+            70,
+            0.9908
+          ]
+        ]
+      },
+      {
+        "id": "p17",
+        "rank": 2,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            58,
+            0.9989
+          ],
+          [
+            "who-physical-activity-2020",
+            16,
+            0.9985
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.9978
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            0.994
+          ],
+          [
+            "who-physical-activity-2020",
+            26,
+            0.9795
+          ]
+        ]
+      },
+      {
+        "id": "p18",
+        "rank": 1,
+        "top": [
+          [
+            "who-physical-activity-2020",
+            27,
+            0.9839
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.9786
+          ],
+          [
+            "who-physical-activity-2020",
+            10,
+            0.8335
+          ],
+          [
+            "who-physical-activity-2020",
+            12,
+            0.7658
+          ],
+          [
+            "who-physical-activity-2020",
+            44,
+            0.6899
+          ]
+        ]
+      },
+      {
+        "id": "f01",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            9,
+            0.9997
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            18,
+            0.9983
+          ],
+          [
+            "who-physical-activity-2020",
+            11,
+            0.9978
+          ],
+          [
+            "who-physical-activity-2020",
+            35,
+            0.9973
+          ],
+          [
+            "who-physical-activity-2020",
+            37,
+            0.9943
+          ]
+        ]
+      },
+      {
+        "id": "f02",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.998
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.9958
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.991
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            0.9897
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            11,
+            0.9862
+          ]
+        ]
+      },
+      {
+        "id": "f03",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            10,
+            0.9984
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            0.9933
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            20,
+            0.9829
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            12,
+            0.9542
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.9458
+          ]
+        ]
+      },
+      {
+        "id": "f04",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            14,
+            0.9964
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.9886
+          ],
+          [
+            "who-physical-activity-2020",
+            57,
+            0.9706
+          ],
+          [
+            "who-physical-activity-2020",
+            16,
+            0.9649
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            15,
+            0.929
+          ]
+        ]
+      },
+      {
+        "id": "f05",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            12,
+            0.9969
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            0.996
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            21,
+            0.9923
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            12,
+            0.9619
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            16,
+            0.9084
+          ]
+        ]
+      },
+      {
+        "id": "f06",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.9999
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.9786
+          ],
+          [
+            "who-physical-activity-2020",
+            85,
+            0.1396
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.0647
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            7,
+            0.0642
+          ]
+        ]
+      },
+      {
+        "id": "f07",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.9981
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.9797
+          ],
+          [
+            "who-physical-activity-2020",
+            25,
+            0.3397
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            5,
+            0.1533
+          ],
+          [
+            "who-physical-activity-2020",
+            83,
+            0.1314
+          ]
+        ]
+      },
+      {
+        "id": "f08",
+        "rank": 1,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            18,
+            0.9998
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            0.9988
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            19,
+            0.9893
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            20,
+            0.9798
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            21,
+            0.9606
+          ]
+        ]
+      },
+      {
+        "id": "f09",
+        "rank": 2,
+        "top": [
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.9939
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            11,
+            0.9902
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            8,
+            0.9797
+          ],
+          [
+            "oms-activite-physique-2020-fr",
+            21,
+            0.9674
+          ],
+          [
+            "who-physical-activity-2020",
+            48,
+            0.9667
+          ]
+        ]
+      },
+      {
+        "id": "f10",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.9848
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.972
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.9716
+          ],
+          [
+            "who-hypertension-2021",
+            28,
+            0.6361
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.5285
+          ]
+        ]
+      },
+      {
+        "id": "f11",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            10,
+            0.8764
+          ],
+          [
+            "who-hypertension-2021",
+            23,
+            0.8626
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.8302
+          ],
+          [
+            "who-hypertension-2021",
+            10,
+            0.4631
+          ],
+          [
+            "who-hypertension-2021",
+            13,
+            0.3932
+          ]
+        ]
+      },
+      {
+        "id": "f12",
+        "rank": 1,
+        "top": [
+          [
+            "who-hypertension-2021",
+            29,
+            0.7298
+          ],
+          [
+            "who-hypertension-2021",
+            11,
+            0.0626
+          ],
+          [
+            "who-hypertension-2021",
+            29,
+            0.0166
+          ],
+          [
+            "who-hypertension-2021",
+            59,
+            0.0025
+          ],
+          [
+            "who-hypertension-2021",
+            30,
+            0.0024
+          ]
+        ]
+      }
+    ]
+  },
+  "abstention": {
+    "answerable_top_scores": [
+      0.9870911836624146,
+      0.9716755151748657,
+      0.983256995677948,
+      0.9991346001625061,
+      0.9904322028160095,
+      0.9750562906265259,
+      0.9980615973472595,
+      0.9989664554595947,
+      0.9986361861228943,
+      0.9206369519233704,
+      0.9976397752761841,
+      0.9920241832733154,
+      0.9954054355621338,
+      0.9893618226051331,
+      0.9885185360908508,
+      0.9984338879585266,
+      0.9948132038116455,
+      0.8495804667472839,
+      0.9969213008880615,
+      0.9661574363708496,
+      0.9943850040435791,
+      0.9936797618865967,
+      0.9994625449180603,
+      0.9954694509506226,
+      0.9690524339675903,
+      0.9981909394264221,
+      0.9726930260658264,
+      0.9985896944999695,
+      0.9869906306266785,
+      0.9891787767410278,
+      0.9992637038230896,
+      0.9979133009910583,
+      0.9959653615951538,
+      0.8868656158447266,
+      0.984175980091095,
+      0.9983497858047485,
+      0.998906135559082,
+      0.9838970899581909,
+      0.9997480511665344,
+      0.9979668259620667,
+      0.998433530330658,
+      0.9963805079460144,
+      0.9968835711479187,
+      0.9998878240585327,
+      0.9981321692466736,
+      0.9998195767402649,
+      0.9938606023788452,
+      0.9848019480705261,
+      0.8763728141784668,
+      0.7298071980476379
+    ],
+    "unanswerable_top_scores": [
+      0.019961407408118248,
+      0.008439730852842331,
+      0.00020477520592976362,
+      0.0026472529862076044,
+      0.025615354999899864,
+      0.014326784759759903,
+      0.009318055585026741,
+      0.04377799853682518,
+      0.0009122273186221719,
+      0.00028723038849420846,
+      0.008401691913604736
+    ],
+    "table": [
+      {
+        "threshold": 0.01,
+        "unanswerable_refused": 0.6363636363636364,
+        "answerable_refused": 0.0
+      },
+      {
+        "threshold": 0.02,
+        "unanswerable_refused": 0.8181818181818182,
+        "answerable_refused": 0.0
+      },
+      {
+        "threshold": 0.05,
+        "unanswerable_refused": 1.0,
+        "answerable_refused": 0.0
+      },
+      {
+        "threshold": 0.1,
+        "unanswerable_refused": 1.0,
+        "answerable_refused": 0.0
+      },
+      {
+        "threshold": 0.2,
+        "unanswerable_refused": 1.0,
+        "answerable_refused": 0.0
+      },
+      {
+        "threshold": 0.3,
+        "unanswerable_refused": 1.0,
+        "answerable_refused": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "unanswerable_refused": 1.0,
+        "answerable_refused": 0.0
+      }
+    ],
+    "configured_threshold": 0.05
+  }
+}

@@ -39,8 +39,8 @@ class Settings(BaseSettings):
     rrf_k: int = 60
     rerank_top_n: int = 5
     # Reranker scores below this are treated as "the documents don't cover it".
-    # Tuned on the evaluation set, see eval/README and scripts/evaluate.py.
-    min_rerank_score: float = 0.05
+    # Chosen from the evaluation (eval/results/results.md): answerable >= 0.73, off-topic <= 0.044.
+    min_rerank_score: float = 0.2
 
     # --- tracing (optional) ---
     langfuse_public_key: str = ""

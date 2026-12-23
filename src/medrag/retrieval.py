@@ -107,13 +107,24 @@ class CrossEncoderReranker:
 class RerankRetriever:
     name = "hybrid+rerank"
 
-    def __init__(self, base: Retriever, reranker: Reranker, candidates: int = 20):
+    def __init__(
+        self, base: Retriever, reranker: Reranker, candidates: int = 20, cache_size: int = 256
+    ):
         self.base = base
         self.reranker = reranker
         self.candidates = candidates
+        # The cross-encoder is the slow part, so remember recent questions.
+        self._cache: dict[str, list[Hit]] = {}
+        self._cache_size = cache_size
 
     def retrieve(self, question: str, k: int) -> list[Hit]:
-        cands = self.base.retrieve(question, self.candidates)
-        scores = self.reranker.score(question, [h.chunk.text for h in cands])
-        ranked = sorted(zip(cands, scores, strict=True), key=lambda x: x[1], reverse=True)
-        return [Hit(h.chunk, s, "rerank") for h, s in ranked[:k]]
+        ranked = self._cache.get(question)
+        if ranked is None:
+            cands = self.base.retrieve(question, self.candidates)
+            scores = self.reranker.score(question, [h.chunk.text for h in cands])
+            pairs = sorted(zip(cands, scores, strict=True), key=lambda x: x[1], reverse=True)
+            ranked = [Hit(h.chunk, s, "rerank") for h, s in pairs]
+            if len(self._cache) >= self._cache_size:
+                self._cache.pop(next(iter(self._cache)))
+            self._cache[question] = ranked
+        return ranked[:k]
