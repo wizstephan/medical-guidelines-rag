@@ -116,6 +116,7 @@ python scripts/evaluate.py --answers   # + answers judged by Gemini (about 200 c
 
 Or on GitHub: **Actions → Evaluate → Run workflow**. To include answer quality, add your key as a
 repository secret named `GEMINI_API_KEY` (Settings → Secrets and variables → Actions) and tick *answers*.
+When the run finishes, download `eval-results` from the run page (under *Artifacts*).
 
 ## Project layout
 
@@ -125,7 +126,7 @@ src/medrag/                the library: chunking, indexes, retrievers, generatio
 scripts/                   download_docs, build_index, ask, evaluate
 app/streamlit_app.py       web page
 eval/questions.jsonl       61 hand-written questions with reference answers and gold pages
-eval/results/              latest evaluation results (written by the Evaluate workflow)
+eval/results/              evaluation results of the run reported above
 docs/explanation.pdf       step-by-step explanation of the project in simple English
 tests/                     unit tests with small fake models (run in seconds)
 ```

@@ -259,7 +259,7 @@ No answer numbers are shown here until a real run produces them.
   so they run in seconds without downloading anything. They check chunking, fusion, reranking, the guardrails,
   citation checks, the API and the evaluation file itself.
 - **CI** (`.github/workflows/ci.yml`): every push runs `ruff` (style and common bugs) and `pytest` on GitHub.
-- **Evaluate workflow**: runs the whole pipeline on GitHub's machines and commits the results to `eval/results/`.
+- **Evaluate workflow**: runs the whole pipeline on GitHub's machines and saves the results as a file you can download from the run page (*Artifacts*).
 - **Settings** in one place (`config.py`, read from `.env`), and **no secret** in the code: the API key lives only in your `.env`
   file or in a GitHub secret.
 

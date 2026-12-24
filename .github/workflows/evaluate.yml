@@ -3,7 +3,7 @@ name: Evaluate
 # Runs the full pipeline on GitHub's servers: download the WHO PDFs, build the index
 # with bge-m3, measure retrieval for every retriever, and (if the GEMINI_API_KEY
 # secret exists and "answers" is ticked) generate and judge answers with Gemini.
-# The results are committed to eval/results/.
+# The results are uploaded as a downloadable artifact of the run (eval-results).
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   evaluate:
@@ -51,10 +51,10 @@ jobs:
           else
             python scripts/evaluate.py
           fi
-      - name: Commit results
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add eval/results/results.json eval/results/results.md
-          git commit -m "Update evaluation results" || echo "nothing to commit"
-          git push
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            eval/results/results.json
+            eval/results/results.md
